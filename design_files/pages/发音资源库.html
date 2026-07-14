@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>发音资源库</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+<script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#FBF6EE;--card:#F1E9DA;--text:#2B2418;--muted:#7A6A55;--primary:#D96A4A;--primary-dark:#b8533a;--primary-light:rgba(217,106,74,0.12);--success:#4F8A78;--success-dark:#3d6e5f;--success-light:rgba(79,138,120,0.12);--white:#fff;--border:rgba(43,36,24,0.08);--shadow:0 4px 20px -8px rgba(43,36,24,0.1);--shadow-lg:0 8px 32px -10px rgba(43,36,24,0.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+.btn-primary{background:var(--primary);color:#fff;border:none;border-radius:999px;font-weight:700;font-size:16px;padding:16px 28px;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 16px -6px rgba(217,106,74,0.45);width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:active{transform:scale(0.97)}
+.btn-success{background:var(--success);color:#fff;border:none;border-radius:999px;font-weight:700;font-size:16px;padding:16px 28px;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 16px -6px rgba(79,138,120,0.4);width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-success:active{transform:scale(0.97)}
+.btn-ghost{background:var(--card);color:var(--text);border:none;border-radius:999px;font-weight:600;font-size:15px;padding:14px 24px;cursor:pointer;transition:transform .1s;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-ghost:active{transform:scale(0.97);background:#e8dfcc}
+.card{background:var(--white);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+.card-warm{background:var(--card);border-radius:24px;padding:20px}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.04);opacity:0.95}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes confetti{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(540deg);opacity:0}}
+@keyframes bar-grow{0%{transform:scaleY(0.3)}100%{transform:scaleY(1)}}
+.animate-breathe{animation:breathe 3s ease-in-out infinite}
+.animate-float{animation:float 4s ease-in-out infinite}
+.animate-pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.page{max-width:390px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:100px}
+.status-bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-weight:700;font-size:14px;color:var(--text)}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:390px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:50}
+.bottom-nav-inner{height:64px;background:var(--white);border-radius:999px;display:flex;align-items:center;box-shadow:0 8px 32px -8px rgba(43,36,24,0.15);padding:0 8px}
+.nav-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;border-radius:999px;color:var(--muted);cursor:pointer;font-size:10px;font-weight:600;transition:color .2s;padding:6px 2px}
+.nav-item.active{color:var(--primary)}
+.nav-item svg{width:22px;height:22px;flex-shrink:0}
+.nav-item span{white-space:nowrap;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;line-height:1}
+.pill-primary{background:var(--primary-light);color:var(--primary)}
+.pill-success{background:var(--success-light);color:var(--success)}
+.pill-warm{background:var(--card);color:var(--muted)}
+.progress-track{width:100%;height:8px;background:var(--card);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:var(--primary);border-radius:999px}
+.progress-fill-success{background:var(--success)}
+.list-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(43,36,24,0.06)}
+.list-row:last-child{border-bottom:0}
+.filter-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:4px}
+.filter-scroll::-webkit-scrollbar{display:none}
+.filter-pill{flex-shrink:0;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.filter-pill.active{background:var(--primary);color:#fff}
+.filter-pill.inactive{background:var(--card);color:var(--muted)}
+.section-accent{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.section-accent::before{content:'';display:block;width:3px;height:18px;background:var(--primary);border-radius:2px}
+.search-wrap{background:var(--white);border-radius:999px;height:48px;display:flex;align-items:center;padding:0 18px;gap:10px;box-shadow:var(--shadow)}
+.search-input{flex:1;border:none;outline:none;background:var(--bg);border-radius:999px;height:36px;padding:0 14px;font-size:14px;color:var(--text);font-family:inherit}
+.search-input::placeholder{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="page">
+  <!-- Status bar -->
+  <div class="status-bar">
+    <span>9:41</span>
+    <div style="display:flex;align-items:center;gap:6px">
+      <i data-lucide="signal" style="width:16px;height:16px"></i>
+      <i data-lucide="wifi" style="width:16px;height:16px"></i>
+      <i data-lucide="battery-full" style="width:18px;height:18px"></i>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div style="padding:8px 20px 0">
+
+    <!-- Header row -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+      <h1 style="font-size:22px;font-weight:800;color:var(--text)">发音库</h1>
+      <img src="../assets/image_0_yi19x4.jpg" alt="聪聪" style="width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:var(--shadow)">
+    </div>
+
+    <!-- Search bar -->
+    <div class="search-wrap" style="margin-bottom:16px">
+      <i data-lucide="search" style="width:18px;height:18px;color:var(--muted);flex-shrink:0"></i>
+      <input type="text" class="search-input" placeholder="搜索发音、字词...">
+    </div>
+
+    <!-- Filter pills -->
+    <div class="filter-scroll" style="margin-bottom:24px">
+      <div class="filter-pill active">全部</div>
+      <div class="filter-pill inactive">元音</div>
+      <div class="filter-pill inactive">辅音</div>
+      <div class="filter-pill inactive">词语</div>
+      <div class="filter-pill inactive">句子</div>
+      <div class="filter-pill inactive">儿歌</div>
+    </div>
+
+    <!-- Section header: 元音 -->
+    <div class="section-accent">
+      <h2 style="font-size:17px;font-weight:800;color:var(--text)">元音</h2>
+    </div>
+
+    <!-- Resource list card -->
+    <div class="card" style="padding:4px 20px;margin-bottom:24px">
+      <!-- 啊 a -->
+      <div class="list-row" data-dom-id="res-card" style="cursor:pointer">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="play" style="width:16px;height:16px;color:#fff;fill:#fff;margin-left:2px"></i>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:17px;font-weight:700;color:var(--text)">啊 <span style="font-weight:500;color:var(--muted);font-size:15px">ā</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">元音 · 嘴巴自然张开</div>
+        </div>
+        <span class="pill pill-primary" style="flex-shrink:0">元音</span>
+        <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--muted);flex-shrink:0"></i>
+      </div>
+      <!-- 哦 o -->
+      <div class="list-row" data-dom-id="res-card" style="cursor:pointer">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="play" style="width:16px;height:16px;color:#fff;fill:#fff;margin-left:2px"></i>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:17px;font-weight:700;color:var(--text)">哦 <span style="font-weight:500;color:var(--muted);font-size:15px">ó</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">元音 · 嘴巴圆圆</div>
+        </div>
+        <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--muted);flex-shrink:0"></i>
+      </div>
+      <!-- 呃 e -->
+      <div class="list-row" data-dom-id="res-card" style="cursor:pointer">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="play" style="width:16px;height:16px;color:#fff;fill:#fff;margin-left:2px"></i>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:17px;font-weight:700;color:var(--text)">呃 <span style="font-weight:500;color:var(--muted);font-size:15px">è</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">元音 · 嘴巴微张</div>
+        </div>
+        <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--muted);flex-shrink:0"></i>
+      </div>
+    </div>
+
+    <!-- Section header: 词语 -->
+    <div class="section-accent">
+      <h2 style="font-size:17px;font-weight:800;color:var(--text)">词语</h2>
+    </div>
+
+    <div class="card" style="padding:4px 20px;margin-bottom:24px">
+      <!-- 妈妈 -->
+      <div class="list-row" data-dom-id="res-card" style="cursor:pointer">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="play" style="width:16px;height:16px;color:#fff;fill:#fff;margin-left:2px"></i>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:17px;font-weight:700;color:var(--text)">妈妈 <span style="font-weight:500;color:var(--muted);font-size:15px">mā ma</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">双音节词</div>
+        </div>
+        <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--muted);flex-shrink:0"></i>
+      </div>
+      <!-- 爸爸 -->
+      <div class="list-row" data-dom-id="res-card" style="cursor:pointer">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="play" style="width:16px;height:16px;color:#fff;fill:#fff;margin-left:2px"></i>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:17px;font-weight:700;color:var(--text)">爸爸 <span style="font-weight:500;color:var(--muted);font-size:15px">bà ba</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">双音节词</div>
+        </div>
+        <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--muted);flex-shrink:0"></i>
+      </div>
+      <!-- 你好 -->
+      <div class="list-row" data-dom-id="res-card" style="cursor:pointer">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="play" style="width:16px;height:16px;color:#fff;fill:#fff;margin-left:2px"></i>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:17px;font-weight:700;color:var(--text)">你好 <span style="font-weight:500;color:var(--muted);font-size:15px">nǐ hǎo</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">问候语</div>
+        </div>
+        <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--muted);flex-shrink:0"></i>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom nav -->
+  <div class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <div class="nav-item" data-dom-id="tab-home">
+        <i data-lucide="house"></i>
+        <span>首页</span>
+      </div>
+      <div class="nav-item active" data-dom-id="tab-resource">
+        <i data-lucide="book-open"></i>
+        <span>发音库</span>
+      </div>
+      <div class="nav-item" data-dom-id="tab-content">
+        <i data-lucide="graduation-cap"></i>
+        <span>训练</span>
+      </div>
+      <div class="nav-item" data-dom-id="tab-profile">
+        <i data-lucide="user"></i>
+        <span>我的</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>if(window.lucide)lucide.createIcons();</script>
+</body>
+</html>

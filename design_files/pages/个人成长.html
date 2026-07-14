@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>个人成长中心</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+<script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#FBF6EE;--card:#F1E9DA;--text:#2B2418;--muted:#7A6A55;--primary:#D96A4A;--primary-dark:#b8533a;--primary-light:rgba(217,106,74,0.12);--success:#4F8A78;--success-dark:#3d6e5f;--success-light:rgba(79,138,120,0.12);--white:#fff;--border:rgba(43,36,24,0.08);--shadow:0 4px 20px -8px rgba(43,36,24,0.1);--shadow-lg:0 8px 32px -10px rgba(43,36,24,0.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+.btn-primary{background:var(--primary);color:#fff;border:none;border-radius:999px;font-weight:700;font-size:16px;padding:16px 28px;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 16px -6px rgba(217,106,74,0.45);width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:active{transform:scale(0.97)}
+.btn-success{background:var(--success);color:#fff;border:none;border-radius:999px;font-weight:700;font-size:16px;padding:16px 28px;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 16px -6px rgba(79,138,120,0.4);width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-success:active{transform:scale(0.97)}
+.btn-ghost{background:var(--card);color:var(--text);border:none;border-radius:999px;font-weight:600;font-size:15px;padding:14px 24px;cursor:pointer;transition:transform .1s;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-ghost:active{transform:scale(0.97);background:#e8dfcc}
+.card{background:var(--white);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+.card-warm{background:var(--card);border-radius:24px;padding:20px}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.04);opacity:0.95}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes bar-grow{0%{transform:scaleY(0.3);transform-origin:bottom}100%{transform:scaleY(1);transform-origin:bottom}}
+.animate-breathe{animation:breathe 3s ease-in-out infinite}
+.animate-float{animation:float 4s ease-in-out infinite}
+.animate-pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.animate-bar{animation:bar-grow 0.8s cubic-bezier(.34,1.56,.64,1) both}
+.page{max-width:390px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:100px;background:var(--bg)}
+.status-bar-light{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-weight:700;font-size:14px;color:rgba(255,248,235,0.95);position:relative;z-index:2}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:390px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:50}
+.bottom-nav-inner{height:64px;background:var(--white);border-radius:999px;display:flex;align-items:center;box-shadow:0 8px 32px -8px rgba(43,36,24,0.15);padding:0 8px}
+.nav-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;border-radius:999px;color:var(--muted);cursor:pointer;font-size:10px;font-weight:600;transition:color .2s;padding:6px 2px}
+.nav-item.active{color:var(--primary)}
+.nav-item svg{width:22px;height:22px;flex-shrink:0}
+.nav-item span{white-space:nowrap;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;line-height:1}
+.pill-primary{background:var(--primary-light);color:var(--primary)}
+.pill-success{background:var(--success-light);color:var(--success)}
+.pill-warm{background:var(--card);color:var(--muted)}
+.progress-track{width:100%;height:8px;background:var(--card);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:var(--primary);border-radius:999px}
+.progress-fill-success{background:var(--success)}
+.list-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(43,36,24,0.06)}
+.list-row:last-child{border-bottom:0}
+.header-gradient{background:linear-gradient(160deg,#D96A4A 0%,#c45a3d 100%);border-bottom-left-radius:32px;border-bottom-right-radius:32px;position:relative;overflow:hidden;padding-bottom:28px}
+.deco-circle{position:absolute;border-radius:50%;background:rgba(255,248,235,0.12);pointer-events:none}
+.toggle{width:44px;height:26px;border-radius:999px;background:var(--success);position:relative;flex-shrink:0;cursor:pointer;transition:background .2s}
+.toggle-knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FBF6EE;box-shadow:0 2px 4px rgba(0,0,0,0.15);transition:transform .2s}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.bar{width:100%;max-width:36px;border-radius:8px 8px 4px 4px}
+.section-title{font-size:17px;font-weight:800;color:var(--text);display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Warm gradient header -->
+  <div class="header-gradient">
+    <!-- Decorative circles -->
+    <div class="deco-circle" style="width:140px;height:140px;top:-40px;right:-30px;background:rgba(255,248,235,0.10)"></div>
+    <div class="deco-circle" style="width:80px;height:80px;top:60px;left:-20px;background:rgba(255,248,235,0.08)"></div>
+    <div class="deco-circle" style="width:40px;height:40px;top:120px;right:40px;background:rgba(255,248,235,0.12)"></div>
+
+    <!-- Status bar (light text) -->
+    <div class="status-bar-light">
+      <span>9:41</span>
+      <div style="display:flex;align-items:center;gap:6px">
+        <i data-lucide="signal" style="width:16px;height:16px"></i>
+        <i data-lucide="wifi" style="width:16px;height:16px"></i>
+        <i data-lucide="battery-full" style="width:18px;height:18px"></i>
+      </div>
+    </div>
+
+    <!-- Settings gear top-right -->
+    <div style="position:absolute;top:52px;right:20px;z-index:3">
+      <div style="width:38px;height:38px;border-radius:50%;background:rgba(255,248,235,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <i data-lucide="settings" style="width:20px;height:20px;color:rgba(255,248,235,0.9)"></i>
+      </div>
+    </div>
+
+    <!-- Avatar + name -->
+    <div style="display:flex;flex-direction:column;align-items:center;padding:8px 20px 0;position:relative;z-index:2">
+      <img src="../assets/image_4_yi19x4.jpg" alt="暖暖" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #FBF6EE;box-shadow:0 8px 24px -8px rgba(0,0,0,0.25);margin-bottom:12px">
+      <div style="font-size:22px;font-weight:800;color:#FBF6EE;margin-bottom:4px">暖暖</div>
+      <div style="font-size:13px;color:rgba(255,248,235,0.7);margin-bottom:14px">1岁2个月</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <span style="display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:rgba(255,248,235,0.2);color:#FBF6EE;font-size:11px;font-weight:600">人工耳蜗</span>
+        <span style="display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:rgba(255,248,235,0.9);color:var(--text);font-size:11px;font-weight:700">下次随访 8月15日</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats row (overlapping) -->
+  <div style="padding:0 20px;margin-top:-24px;position:relative;z-index:4">
+    <div class="card" style="padding:18px 12px;display:flex;align-items:stretch">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center">
+          <i data-lucide="flame" style="width:20px;height:20px;color:var(--primary)"></i>
+        </div>
+        <div style="font-size:20px;font-weight:800;color:var(--text);line-height:1">3天</div>
+        <div style="font-size:11px;color:var(--muted);white-space:nowrap;line-height:1.2;text-align:center">本周训练</div>
+      </div>
+      <div style="width:1px;background:var(--card);align-self:stretch;margin:4px 0"></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--success-light);display:flex;align-items:center;justify-content:center">
+          <i data-lucide="trending-up" style="width:20px;height:20px;color:var(--success)"></i>
+        </div>
+        <div style="font-size:20px;font-weight:800;color:var(--text);line-height:1">28次</div>
+        <div style="font-size:11px;color:var(--muted);white-space:nowrap;line-height:1.2;text-align:center">累计次数</div>
+      </div>
+      <div style="width:1px;background:var(--card);align-self:stretch;margin:4px 0"></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+        <div style="width:40px;height:40px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center">
+          <i data-lucide="mic" style="width:20px;height:20px;color:var(--text)"></i>
+        </div>
+        <div style="font-size:20px;font-weight:800;color:var(--text);line-height:1">15次</div>
+        <div style="font-size:11px;color:var(--muted);white-space:nowrap;line-height:1.2;text-align:center">发声次数</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content sections -->
+  <div style="padding:24px 20px 0">
+
+    <!-- 声音发育 -->
+    <div class="section-title">
+      <span>声音发育</span>
+    </div>
+
+    <!-- Bar chart card -->
+    <div class="card" style="margin-bottom:24px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;height:90px;padding:0 4px;margin-bottom:14px">
+        <div class="bar-col">
+          <div class="bar animate-bar" style="height:30%;background:var(--card);animation-delay:0.1s"></div>
+          <span style="font-size:11px;color:var(--muted);font-weight:600">W1</span>
+        </div>
+        <div class="bar-col">
+          <div class="bar animate-bar" style="height:48%;background:var(--card);animation-delay:0.2s"></div>
+          <span style="font-size:11px;color:var(--muted);font-weight:600">W2</span>
+        </div>
+        <div class="bar-col">
+          <div class="bar animate-bar" style="height:68%;background:rgba(217,106,74,0.7);animation-delay:0.3s"></div>
+          <span style="font-size:11px;color:var(--muted);font-weight:600">W3</span>
+        </div>
+        <div class="bar-col" style="position:relative">
+          <span style="position:absolute;top:-18px;font-size:14px">⭐</span>
+          <div class="bar animate-bar" style="height:90%;background:var(--primary);animation-delay:0.4s;box-shadow:0 4px 12px -4px rgba(217,106,74,0.4)"></div>
+          <span style="font-size:11px;color:var(--primary);font-weight:700">W4</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--success);font-weight:600">
+        <i data-lucide="arrow-up" style="width:16px;height:16px"></i>
+        <span>发声频率持续提升</span>
+      </div>
+    </div>
+
+    <!-- 最近训练 -->
+    <div class="section-title">
+      <span>最近训练</span>
+      <a href="#" style="font-size:13px;font-weight:600;color:var(--primary);text-decoration:none">查看全部</a>
+    </div>
+
+    <div class="card" style="padding:4px 20px;margin-bottom:24px">
+      <div class="list-row">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--primary);flex-shrink:0"></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:600;color:var(--text)">「啊」×3次</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">今天 09:30</div>
+        </div>
+        <div style="font-size:15px;font-weight:800;color:var(--primary)">85分</div>
+      </div>
+      <div class="list-row">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--muted);flex-shrink:0;opacity:0.5"></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:600;color:var(--text)">「啊」×2次</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">昨天 10:00</div>
+        </div>
+        <div style="font-size:15px;font-weight:700;color:var(--muted)">72分</div>
+      </div>
+      <div class="list-row">
+        <div style="width:10px;height:10px;border-radius:50%;background:var(--muted);flex-shrink:0;opacity:0.5"></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:600;color:var(--text)">「哦」×1次</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">7月9日</div>
+        </div>
+        <div style="font-size:15px;font-weight:700;color:var(--muted)">68分</div>
+      </div>
+    </div>
+
+    <!-- 周报告 -->
+    <div class="section-title">
+      <span>周报告</span>
+    </div>
+
+    <!-- Report card (warm beige, no shadow) -->
+    <div class="card-warm" style="display:flex;align-items:center;gap:14px;box-shadow:none;margin-bottom:24px">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <i data-lucide="bar-chart-2" style="width:22px;height:22px;color:#fff"></i>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:15px;font-weight:800;color:var(--success);margin-bottom:2px">第28周</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.4">完成率85%，宝宝发声频率提升</div>
+      </div>
+      <i data-lucide="chevron-right" style="width:20px;height:20px;color:var(--muted);flex-shrink:0"></i>
+    </div>
+
+    <!-- 我的康复师 -->
+    <div class="section-title">
+      <span>我的康复师</span>
+    </div>
+
+    <div class="card" style="padding:4px 20px;margin-bottom:24px">
+      <div class="list-row" style="border-bottom:0">
+        <div style="width:42px;height:42px;border-radius:50%;background:var(--success-light);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="user" style="width:22px;height:22px;color:var(--success)"></i>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+            <span style="font-size:15px;font-weight:700;color:var(--text)">张老师</span>
+            <span class="pill pill-success" style="font-size:10px">已绑定</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted)">上次同步 今天 08:30</div>
+        </div>
+        <div class="toggle">
+          <div class="toggle-knob" style="transform:translateX(18px)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings list -->
+    <div class="card" style="padding:4px 20px">
+      <div class="list-row" style="cursor:pointer">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="calendar" style="width:18px;height:18px;color:var(--primary)"></i>
+        </div>
+        <div style="flex:1;font-size:15px;font-weight:600;color:var(--text)">训练记录</div>
+        <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--muted);flex-shrink:0"></i>
+      </div>
+      <div class="list-row" style="cursor:pointer">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--success-light);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="file-text" style="width:18px;height:18px;color:var(--success)"></i>
+        </div>
+        <div style="flex:1;font-size:15px;font-weight:600;color:var(--text)">成长报告</div>
+        <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--muted);flex-shrink:0"></i>
+      </div>
+      <div class="list-row" style="cursor:pointer">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="lock" style="width:18px;height:18px;color:var(--muted)"></i>
+        </div>
+        <div style="flex:1;font-size:15px;font-weight:600;color:var(--text)">隐私与数据</div>
+        <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--muted);flex-shrink:0"></i>
+      </div>
+      <div class="list-row" style="cursor:pointer;border-bottom:0">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="settings" style="width:18px;height:18px;color:var(--muted)"></i>
+        </div>
+        <div style="flex:1;font-size:15px;font-weight:600;color:var(--text)">设置</div>
+        <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--muted);flex-shrink:0"></i>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom nav -->
+  <div class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <div class="nav-item" data-dom-id="tab-home">
+        <i data-lucide="house"></i>
+        <span>首页</span>
+      </div>
+      <div class="nav-item" data-dom-id="tab-resource">
+        <i data-lucide="book-open"></i>
+        <span>发音库</span>
+      </div>
+      <div class="nav-item" data-dom-id="tab-content">
+        <i data-lucide="graduation-cap"></i>
+        <span>训练</span>
+      </div>
+      <div class="nav-item active" data-dom-id="tab-profile">
+        <i data-lucide="user"></i>
+        <span>我的</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>if(window.lucide)lucide.createIcons();</script>
+</body>
+</html>

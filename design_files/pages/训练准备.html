@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>训练准备 - 聪聪开口</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+<script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --bg:#FBF6EE;--card:#F1E9DA;--text:#2B2418;--muted:#7A6A55;
+  --primary:#D96A4A;--primary-dark:#b8533a;--primary-light:rgba(217,106,74,0.12);
+  --success:#4F8A78;--success-dark:#3d6e5f;--success-light:rgba(79,138,120,0.12);
+  --white:#fff;--border:rgba(43,36,24,0.08);
+  --shadow:0 4px 20px -8px rgba(43,36,24,0.1);
+  --shadow-lg:0 8px 32px -10px rgba(43,36,24,0.15);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC','Segoe UI',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+.btn-primary{background:var(--primary);color:#fff;border:none;border-radius:999px;font-weight:700;font-size:16px;padding:16px 28px;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 16px -6px rgba(217,106,74,0.45);width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:active{transform:scale(0.97);box-shadow:0 3px 10px -4px rgba(217,106,74,0.4)}
+.btn-success{background:var(--success);color:#fff;border:none;border-radius:999px;font-weight:700;font-size:16px;padding:16px 28px;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 16px -6px rgba(79,138,120,0.4);width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-success:active{transform:scale(0.97)}
+.btn-ghost{background:var(--card);color:var(--text);border:none;border-radius:999px;font-weight:600;font-size:15px;padding:14px 24px;cursor:pointer;transition:transform .1s;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-ghost:active{transform:scale(0.97);background:#e8dfcc}
+.card{background:var(--white);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+.card-warm{background:var(--card);border-radius:24px;padding:20px}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.04);opacity:0.95}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes fadeInUp{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes halo{0%{transform:scale(0.9);opacity:0.6}100%{transform:scale(1.8);opacity:0}}
+@keyframes wave{0%,100%{transform:scaleY(0.4)}50%{transform:scaleY(1)}}
+@keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes bounceSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.animate-breathe{animation:breathe 3s ease-in-out infinite}
+.animate-float{animation:float 4s ease-in-out infinite}
+.animate-pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.animate-bounce-soft{animation:bounceSoft 2s ease-in-out infinite}
+.animate-wave{animation:wave 1s ease-in-out infinite}
+.page{max-width:390px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:40px}
+.status-bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-weight:700;font-size:14px;color:var(--text)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;line-height:1}
+.pill-primary{background:var(--primary-light);color:var(--primary)}
+.pill-success{background:var(--success-light);color:var(--success)}
+.pill-warm{background:var(--card);color:var(--muted)}
+.progress-track{width:100%;height:8px;background:var(--card);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:var(--primary);border-radius:999px;transition:width .6s ease}
+.progress-fill-success{background:var(--success)}
+.deco-circle{position:absolute;border-radius:50%;pointer-events:none}
+.heart-dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
+.heart-dot.empty{background:var(--card)}
+/* KaiTi for Chinese character */
+.kaiti{font-family:KaiTi,'STKaiti','Kaiti SC',serif}
+</style>
+</head>
+<body>
+<div class="page">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span>9:41</span>
+    <div style="display:flex;align-items:center;gap:6px">
+      <i data-lucide="signal" style="width:16px;height:16px"></i>
+      <i data-lucide="wifi" style="width:16px;height:16px"></i>
+      <i data-lucide="battery-medium" style="width:22px;height:16px"></i>
+    </div>
+  </div>
+
+  <!-- Decorative bg -->
+  <div class="deco-circle" style="width:180px;height:180px;background:var(--primary-light);top:120px;right:-80px;opacity:0.7"></div>
+  <div class="deco-circle" style="width:140px;height:140px;background:var(--success-light);bottom:120px;left:-60px;opacity:0.6"></div>
+
+  <!-- Top Bar -->
+  <div style="padding:8px 20px 12px;display:flex;align-items:center;position:relative;z-index:2">
+    <button data-dom-id="back-to-home" style="width:40px;height:40px;border-radius:50%;background:var(--card);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform .1s" onmousedown="this.style.transform='scale(0.92)'" onmouseup="this.style.transform='scale(1)'">
+      <i data-lucide="chevron-left" style="width:22px;height:22px;color:var(--text);stroke-width:2.5"></i>
+    </button>
+    <div style="flex:1;text-align:center;font-size:17px;font-weight:800;color:var(--text)">今日练习</div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <div class="heart-dot"></div>
+      <div class="heart-dot"></div>
+      <div class="heart-dot"></div>
+      <div class="heart-dot"></div>
+      <div class="heart-dot empty"></div>
+    </div>
+  </div>
+
+  <!-- Thin Progress Bar -->
+  <div style="padding:0 20px;margin-bottom:24px">
+    <div style="height:4px;background:var(--card);border-radius:999px;overflow:hidden">
+      <div style="height:100%;width:15%;background:var(--primary);border-radius:999px;transition:width .6s"></div>
+    </div>
+  </div>
+
+  <!-- Big Pinyin + Character Display -->
+  <div style="text-align:center;padding:20px 20px 28px;position:relative;z-index:2">
+    <!-- Warm halo behind character -->
+    <div style="position:relative;display:inline-block">
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(217,106,74,0.15) 0%,rgba(217,106,74,0) 70%);animation:breathe 4s ease-in-out infinite"></div>
+      <div style="position:relative;z-index:1">
+        <div style="font-size:28px;color:var(--muted);font-weight:500;margin-bottom:4px;font-family:'Times New Roman',Georgia,serif;font-style:italic">ā</div>
+        <div class="kaiti" style="font-size:120px;font-weight:900;color:var(--text);line-height:1.1;margin:4px 0 14px">啊</div>
+        <div class="pill pill-warm" style="padding:7px 14px;font-size:12px;font-weight:600">
+          <i data-lucide="music-2" style="width:12px;height:12px"></i>
+          <span>单元音 · 嘴巴自然张开</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flow indicator (3-step parent-baby flow) -->
+  <div style="padding:0 20px 8px;position:relative;z-index:2">
+    <div style="display:flex;align-items:center;gap:0;background:var(--card);border-radius:999px;padding:8px 10px">
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 0;background:var(--primary);border-radius:999px">
+        <i data-lucide="mic" style="width:12px;height:12px;color:#fff"></i>
+        <span style="font-size:10px;font-weight:700;color:#fff;white-space:nowrap">家长示范</span>
+      </div>
+      <i data-lucide="chevron-right" style="width:12px;height:12px;color:var(--muted);margin:0 2px;flex-shrink:0"></i>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 0">
+        <i data-lucide="eye" style="width:12px;height:12px;color:var(--muted)"></i>
+        <span style="font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap">宝宝观看</span>
+      </div>
+      <i data-lucide="chevron-right" style="width:12px;height:12px;color:var(--muted);margin:0 2px;flex-shrink:0"></i>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 0">
+        <i data-lucide="baby" style="width:12px;height:12px;color:var(--muted)"></i>
+        <span style="font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap">宝宝跟学</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mouth Guide Section -->
+  <div style="padding:12px 20px 20px;position:relative;z-index:2">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+      <i data-lucide="smile" style="width:20px;height:20px;color:var(--primary)"></i>
+      <div style="font-size:16px;font-weight:800;color:var(--text)">发音要点</div>
+    </div>
+    <div style="display:flex;justify-content:space-around;gap:8px">
+      <div style="text-align:center;flex:1">
+        <div style="width:80px;height:80px;border-radius:50%;border:3px solid var(--card);margin:0 auto 8px;overflow:hidden;background:var(--card)">
+          <img src="../assets/image_1_yi19x4.jpg" alt="正面" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div style="font-size:12px;color:var(--muted);font-weight:600">正面</div>
+      </div>
+      <div style="text-align:center;flex:1">
+        <div style="width:80px;height:80px;border-radius:50%;border:3px solid var(--card);margin:0 auto 8px;overflow:hidden;background:var(--card)">
+          <img src="../assets/image_2_yi19x4.jpg" alt="侧面" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div style="font-size:12px;color:var(--muted);font-weight:600">侧面</div>
+      </div>
+      <div style="text-align:center;flex:1">
+        <div style="width:80px;height:80px;border-radius:50%;border:3px solid var(--card);margin:0 auto 8px;overflow:hidden;background:var(--card)">
+          <img src="../assets/image_3_yi19x4.jpg" alt="闭合" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div style="font-size:12px;color:var(--muted);font-weight:600">闭合</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tip Card -->
+  <div style="padding:0 20px 24px;position:relative;z-index:2">
+    <div class="card-warm" style="border-radius:20px;padding:18px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--success-light);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i data-lucide="lightbulb" style="width:16px;height:16px;color:var(--success)"></i>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:var(--success)">小提示</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;padding-left:4px">
+        <div style="display:flex;align-items:flex-start;gap:8px">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--muted);margin-top:8px;flex-shrink:0;opacity:0.6"></div>
+          <div style="font-size:13px;color:var(--muted);font-weight:500;line-height:1.5">妈妈先示范，宝宝会模仿你</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:8px">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--muted);margin-top:8px;flex-shrink:0;opacity:0.6"></div>
+          <div style="font-size:13px;color:var(--muted);font-weight:500;line-height:1.5">口型夸张一点，让宝宝看清</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:8px">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--muted);margin-top:8px;flex-shrink:0;opacity:0.6"></div>
+          <div style="font-size:13px;color:var(--muted);font-weight:500;line-height:1.5">声音拉长，保持 2 秒以上</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div style="padding:0 20px;display:flex;flex-direction:column;gap:12px;position:relative;z-index:2">
+    <button class="btn-primary" data-dom-id="cta-start-demo">
+      <i data-lucide="mic" style="width:20px;height:20px"></i>
+      <span>家长先示范</span>
+    </button>
+    <button data-dom-id="skip-demo" style="background:transparent;border:none;color:var(--muted);font-size:14px;font-weight:600;padding:10px;cursor:pointer;transition:color .15s;text-align:center" onmousedown="this.style.color='var(--text)'" onmouseup="this.style.color='var(--muted)'">
+      跳过示范，直接开始
+    </button>
+  </div>
+</div>
+<script>if(window.lucide)lucide.createIcons();</script>
+</body>
+</html>

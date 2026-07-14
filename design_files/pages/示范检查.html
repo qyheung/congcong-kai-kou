@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>示范检查 - 聪聪开口</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+<script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#FBF6EE;--card:#F1E9DA;--text:#2B2418;--muted:#7A6A55;--primary:#D96A4A;--primary-dark:#b8533a;--primary-light:rgba(217,106,74,0.12);--success:#4F8A78;--success-dark:#3d6e5f;--success-light:rgba(79,138,120,0.12);--amber:#C8923A;--amber-light:rgba(200,146,58,0.15);--white:#fff;--border:rgba(43,36,24,0.08);--shadow:0 4px 20px -8px rgba(43,36,24,0.1);--shadow-lg:0 12px 40px -12px rgba(43,36,24,0.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+.btn-primary{background:var(--primary);color:#fff;border:none;border-radius:999px;font-weight:700;font-size:16px;padding:18px 28px;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 8px 24px -8px rgba(217,106,74,0.5);width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:active{transform:scale(0.97)}
+.btn-success{background:var(--success);color:#fff;border:none;border-radius:999px;font-weight:700;font-size:16px;padding:18px 28px;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 8px 24px -8px rgba(79,138,120,0.45);width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-success:active{transform:scale(0.97)}
+.btn-ghost{background:var(--card);color:var(--text);border:none;border-radius:999px;font-weight:600;font-size:15px;padding:14px 24px;cursor:pointer;transition:transform .1s,background .15s;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-ghost:active{transform:scale(0.97);background:#e8dfcc}
+.btn-text{background:transparent;color:var(--muted);border:none;font-weight:600;font-size:14px;padding:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.04);opacity:0.95}}
+@keyframes halo-expand{0%{transform:scale(0.85);opacity:0.5}100%{transform:scale(2.4);opacity:0}}
+@keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes sparkle{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(180deg);opacity:1}}
+@keyframes wave{0%,100%{transform:scaleY(0.4)}50%{transform:scaleY(1)}}
+@keyframes pulse-dot{0%,100%{opacity:0.4;transform:scale(0.8)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes recording{0%,100%{box-shadow:0 0 0 0 rgba(217,106,74,0.5)}50%{box-shadow:0 0 0 16px rgba(217,106,74,0)}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes halo-pulse{0%,100%{transform:scale(1);opacity:0.3}50%{transform:scale(1.12);opacity:0.15}}
+.animate-breathe{animation:breathe 3.5s ease-in-out infinite}
+.animate-pop{animation:pop .55s cubic-bezier(.34,1.56,.64,1) both}
+.animate-sparkle{animation:sparkle 2.6s ease-in-out infinite}
+.animate-wave{animation:wave 1s ease-in-out infinite}
+.animate-recording{animation:recording 1.8s ease-out infinite}
+.animate-drift{animation:drift 5s ease-in-out infinite}
+.animate-halo-pulse{animation:halo-pulse 3s ease-in-out infinite}
+.page{max-width:390px;margin:0 auto;min-height:100vh;position:relative;overflow:hidden;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.status-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 0;color:var(--text);font-size:14px;font-weight:700}
+.progress-track{height:4px;background:var(--card);border-radius:999px;overflow:hidden;margin:14px 20px 0}
+.progress-fill{height:100%;background:var(--primary);border-radius:999px;transition:width .6s ease;width:33%}
+.check-circle{width:20px;height:20px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sparkle-star{position:absolute;color:var(--amber);}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span>9:41</span>
+    <div style="display:flex;align-items:center;gap:4px;">
+      <i data-lucide="signal" style="width:14px;height:14px;"></i>
+      <i data-lucide="wifi" style="width:14px;height:14px;"></i>
+      <i data-lucide="battery-medium" style="width:14px;height:14px;"></i>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px 0;">
+    <button data-dom-id="back-to-demo" style="width:36px;height:36px;border-radius:50%;background:var(--card);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;">
+      <i data-lucide="chevron-left" style="width:18px;height:18px;color:var(--text);"></i>
+    </button>
+    <h1 style="font-size:17px;font-weight:800;color:var(--text);margin:0;">示范检查</h1>
+    <div style="width:36px;"></div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-track">
+    <div class="progress-fill"></div>
+  </div>
+
+  <!-- Hero Area -->
+  <div style="display:flex;flex-direction:column;align-items:center;margin-top:48px;position:relative;padding:0 24px;">
+
+    <!-- Decorative sparkles -->
+    <div class="sparkle-star animate-sparkle" style="top:-10px;left:40px;animation-delay:0s;">
+      <i data-lucide="star" style="width:18px;height:18px;color:var(--amber);fill:var(--amber);"></i>
+    </div>
+    <div class="sparkle-star animate-sparkle" style="top:20px;right:30px;animation-delay:0.6s;">
+      <i data-lucide="star" style="width:14px;height:14px;color:var(--primary);fill:var(--primary);"></i>
+    </div>
+    <div class="sparkle-star animate-sparkle" style="top:80px;left:20px;animation-delay:1.2s;">
+      <i data-lucide="sparkles" style="width:16px;height:16px;color:var(--success);"></i>
+    </div>
+
+    <!-- Big success circle with halos -->
+    <div style="position:relative;width:120px;height:120px;display:flex;align-items:center;justify-content:center;">
+      <!-- Outer halo rings -->
+      <div class="animate-halo-pulse" style="position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(circle,rgba(79,138,120,0.2) 0%,transparent 70%);"></div>
+      <div class="animate-breathe" style="position:absolute;inset:-4px;border-radius:50%;border:3px solid rgba(79,138,120,0.2);"></div>
+      <!-- Main circle -->
+      <div class="animate-pop" style="width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--success) 0%,var(--success-dark) 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px -8px rgba(79,138,120,0.4);position:relative;z-index:2;">
+        <i data-lucide="check" style="width:52px;height:52px;color:#fff;stroke-width:3;"></i>
+      </div>
+    </div>
+
+    <h2 class="animate-pop" style="font-size:30px;font-weight:900;color:var(--text);margin-top:24px;letter-spacing:-0.5px;">示范很棒！</h2>
+    <p style="font-size:14px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5;">口型清晰，声音洪亮，宝宝可以看啦</p>
+  </div>
+
+  <!-- Check Card -->
+  <div style="background:var(--white);border-radius:24px;box-shadow:var(--shadow);padding:20px;margin:28px 24px 0;">
+    <p style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:12px;letter-spacing:0.5px;">示范质量</p>
+
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;">
+      <div class="check-circle">
+        <i data-lucide="check" style="width:12px;height:12px;color:#fff;stroke-width:3;"></i>
+      </div>
+      <span style="font-size:14px;color:var(--text);font-weight:500;">口型清晰可见</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;">
+      <div class="check-circle">
+        <i data-lucide="check" style="width:12px;height:12px;color:#fff;stroke-width:3;"></i>
+      </div>
+      <span style="font-size:14px;color:var(--text);font-weight:500;">声音洪亮稳定</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;">
+      <div class="check-circle">
+        <i data-lucide="check" style="width:12px;height:12px;color:#fff;stroke-width:3;"></i>
+      </div>
+      <span style="font-size:14px;color:var(--text);font-weight:500;">时长合适（2.5秒）</span>
+    </div>
+
+    <div style="height:1px;background:var(--border);margin:12px 0;"></div>
+
+    <!-- Warm tip -->
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:4px 0;">
+      <div style="width:22px;height:22px;border-radius:50%;background:var(--amber-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">
+        <i data-lucide="lightbulb" style="width:12px;height:12px;color:var(--amber);"></i>
+      </div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.5;flex:1;">给宝宝看的时候，可以稍微放慢速度</p>
+    </div>
+  </div>
+
+  <!-- Mascot Note Card -->
+  <div style="background:var(--card);border-radius:20px;padding:16px;margin:12px 24px 0;display:flex;align-items:center;gap:12px;">
+    <img src="../assets/image_0_yi19x4.jpg" alt="聪聪" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--white);">
+    <div style="flex:1;">
+      <p style="font-size:13px;color:var(--text);font-weight:700;line-height:1.5;">宝宝要开始模仿妈妈啦！</p>
+    </div>
+    <i data-lucide="heart" style="width:18px;height:18px;color:var(--primary);flex-shrink:0;"></i>
+  </div>
+
+  <!-- Spacer -->
+  <div style="height:28px;"></div>
+
+  <!-- CTA Buttons -->
+  <div style="padding:0 24px;">
+    <button data-dom-id="cta-show-baby" class="btn-primary">
+      <span>给宝宝看</span>
+      <span style="font-size:18px;">👶</span>
+      <i data-lucide="arrow-right" style="width:18px;height:18px;margin-left:2px;"></i>
+    </button>
+    <div style="height:12px;"></div>
+    <button data-dom-id="cta-rerecord" class="btn-text" style="width:100%;font-size:14px;color:var(--muted);padding:10px;">
+      <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>
+      <span>重录一次</span>
+    </button>
+  </div>
+
+</div>
+
+<script>if(window.lucide)lucide.createIcons();</script>
+</body>
+</html>
