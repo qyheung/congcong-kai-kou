@@ -235,7 +235,7 @@ const App = {
 
   generateDefaultDemoVideo() {
     return new Promise((resolve) => {
-      if (App.state.recordedVideo) {
+      if (App.state.recordedVideo && App.state._recordedFrames) {
         URL.revokeObjectURL(App.state.recordedVideo);
       }
 
@@ -255,11 +255,13 @@ const App = {
           const centerX = canvas.width / 2;
           const centerY = canvas.height / 2;
 
+          // 脸部
           ctx.fillStyle = '#F1E6DD';
           ctx.beginPath();
           ctx.arc(centerX, centerY - 30, 80, 0, Math.PI * 2);
           ctx.fill();
 
+          // 眼睛
           ctx.fillStyle = '#333';
           ctx.beginPath();
           ctx.arc(centerX - 25, centerY - 50, 8, 0, Math.PI * 2);
@@ -268,6 +270,7 @@ const App = {
           ctx.arc(centerX + 25, centerY - 50, 8, 0, Math.PI * 2);
           ctx.fill();
 
+          // 嘴巴动画进度
           const progress = frame / totalFrames;
           let mouthOpen = 0;
 
@@ -276,53 +279,62 @@ const App = {
           } else if (progress < 0.75) {
             mouthOpen = 1;
           } else {
-            mouthOpen = 1 - (progress - 0.75) * 4;
+            mouthOpen = Math.max(0, 1 - (progress - 0.75) * 4);
           }
 
+          // 根据音素生成不同口型
           let mouthWidth, mouthHeight;
           if (phoneme === '啊') {
+            // 啊：嘴巴自然张开，比较宽大
             mouthWidth = 60;
             mouthHeight = 15 + mouthOpen * 55;
           } else if (phoneme === '哦') {
+            // 哦：嘴巴圆圆的，开口较小
             mouthWidth = 35 + mouthOpen * 25;
             mouthHeight = 12 + mouthOpen * 40;
           } else {
+            // 呃：嘴巴微张，比较扁平
             mouthWidth = 45 + mouthOpen * 25;
             mouthHeight = 8 + mouthOpen * 20;
           }
 
+          // 嘴唇外圈
           ctx.fillStyle = '#E8C4B8';
           ctx.beginPath();
           ctx.ellipse(centerX, centerY + 20, mouthWidth, mouthHeight, 0, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = '#D96A4A';
+          // 口腔内圈
+          ctx.fillStyle = '#B35A45';
           ctx.beginPath();
-          ctx.ellipse(centerX, centerY + 20, mouthWidth * 0.7, mouthHeight * 0.7, 0, 0, Math.PI * 2);
+          ctx.ellipse(centerX, centerY + 20, mouthWidth * 0.8, mouthHeight * 0.8, 0, 0, Math.PI * 2);
           ctx.fill();
 
-          frames.push(canvas.toDataURL('image/jpeg', 0.6));
+          // 嘴巴深处
+          ctx.fillStyle = '#8B4545';
+          ctx.beginPath();
+          ctx.ellipse(centerX, centerY + 20, mouthWidth * 0.6, mouthHeight * 0.6, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          frames.push(canvas.toDataURL('image/jpeg', 0.7));
         }
         return frames;
       };
 
       const frames = generateFrames();
-      const frameData = JSON.stringify(frames);
-      const blob = new Blob([frameData], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      url.__frames__ = frames;
-      App.state.recordedVideo = url;
-      resolve(url);
+      App.state._recordedFrames = frames;
+      App.state.recordedVideo = 'frames://default';
+      resolve('frames://default');
     });
   },
 
   _playDemoVideo(videoEl, url) {
     if (!videoEl || !url) return;
 
-    if (url.__frames__) {
-      const frames = url.__frames__;
+    // 帧动画模式
+    if (url === 'frames://default' && App.state._recordedFrames) {
+      const frames = App.state._recordedFrames;
       let frameIndex = 0;
-      let interval = null;
 
       const playFrame = () => {
         videoEl.poster = frames[frameIndex];
@@ -333,13 +345,13 @@ const App = {
       };
 
       playFrame();
-      interval = setInterval(playFrame, 50);
-
-      videoEl._frameInterval = interval;
+      videoEl._frameInterval = setInterval(playFrame, 50);
       return;
     }
 
+    // 真实视频模式
     videoEl.src = url;
+    videoEl.loop = true;
     videoEl.load();
     videoEl.play().catch(() => {});
   },
@@ -351,5 +363,6 @@ const App = {
       videoEl._frameInterval = null;
     }
     videoEl.src = '';
+    videoEl.style.backgroundImage = '';
   },
 };
