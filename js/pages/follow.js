@@ -105,15 +105,8 @@ App.register('follow', {
     const pipVideoFull = document.getElementById('pip-video-full');
 
     const playVideo = (url) => {
-      if (pipVideo) {
-        pipVideo.src = url;
-        pipVideo.loop = true;
-        pipVideo.play().catch(() => {});
-      }
-      if (pipVideoFull) {
-        pipVideoFull.src = url;
-        pipVideoFull.loop = true;
-      }
+      App._playDemoVideo(pipVideo, url);
+      App._playDemoVideo(pipVideoFull, url);
     };
 
     if (App.state.recordedVideo) {
@@ -328,5 +321,8 @@ App.register('follow', {
     this.analyser = null;
     this.dataArray = null;
     this._audioDebugLogged = false;
+
+    App._stopDemoVideo(document.getElementById('pip-video'));
+    App._stopDemoVideo(document.getElementById('pip-video-full'));
   },
 });

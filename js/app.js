@@ -234,105 +234,122 @@ const App = {
   },
 
   generateDefaultDemoVideo() {
-    if (App.state.recordedVideo) {
-      URL.revokeObjectURL(App.state.recordedVideo);
-    }
-
-    const canvas = document.createElement('canvas');
-    canvas.width = 240;
-    canvas.height = 300;
-    const ctx = canvas.getContext('2d');
-    const stream = canvas.captureStream(30);
-    const mediaRecorder = new MediaRecorder(stream);
-    const chunks = [];
-
     return new Promise((resolve) => {
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data.size > 0) chunks.push(e.data);
-      };
-      mediaRecorder.onstop = () => {
-        const blob = new Blob(chunks, { type: 'video/webm' });
-        const url = URL.createObjectURL(blob);
-        App.state.recordedVideo = url;
-        resolve(url);
-      };
+      if (App.state.recordedVideo) {
+        URL.revokeObjectURL(App.state.recordedVideo);
+      }
 
-      mediaRecorder.start();
-
-      let frame = 0;
-      const totalFrames = 90;
+      const canvas = document.createElement('canvas');
+      canvas.width = 240;
+      canvas.height = 300;
+      const ctx = canvas.getContext('2d');
       const phoneme = App.state.phoneme || '啊';
 
-      const animate = () => {
-        ctx.fillStyle = '#D96A4A';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const generateFrames = () => {
+        const frames = [];
+        const totalFrames = 60;
+        for (let frame = 0; frame < totalFrames; frame++) {
+          ctx.fillStyle = '#D96A4A';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        const centerX = canvas.width / 2;
-        const centerY = canvas.height / 2;
+          const centerX = canvas.width / 2;
+          const centerY = canvas.height / 2;
 
-        ctx.fillStyle = '#F1E6DD';
-        ctx.beginPath();
-        ctx.arc(centerX, centerY - 30, 80, 0, Math.PI * 2);
-        ctx.fill();
+          ctx.fillStyle = '#F1E6DD';
+          ctx.beginPath();
+          ctx.arc(centerX, centerY - 30, 80, 0, Math.PI * 2);
+          ctx.fill();
 
-        ctx.fillStyle = '#333';
-        ctx.beginPath();
-        ctx.arc(centerX - 25, centerY - 50, 8, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(centerX + 25, centerY - 50, 8, 0, Math.PI * 2);
-        ctx.fill();
+          ctx.fillStyle = '#333';
+          ctx.beginPath();
+          ctx.arc(centerX - 25, centerY - 50, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(centerX + 25, centerY - 50, 8, 0, Math.PI * 2);
+          ctx.fill();
 
-        const progress = frame / totalFrames;
-        let mouthOpen = 0;
+          const progress = frame / totalFrames;
+          let mouthOpen = 0;
 
-        if (progress < 0.1) {
-          mouthOpen = progress * 10;
-        } else if (progress < 0.7) {
-          mouthOpen = 1;
-        } else {
-          mouthOpen = 1 - (progress - 0.7) * 2.5;
+          if (progress < 0.15) {
+            mouthOpen = progress * 6.67;
+          } else if (progress < 0.75) {
+            mouthOpen = 1;
+          } else {
+            mouthOpen = 1 - (progress - 0.75) * 4;
+          }
+
+          let mouthWidth, mouthHeight;
+          if (phoneme === '啊') {
+            mouthWidth = 60;
+            mouthHeight = 15 + mouthOpen * 55;
+          } else if (phoneme === '哦') {
+            mouthWidth = 35 + mouthOpen * 25;
+            mouthHeight = 12 + mouthOpen * 40;
+          } else {
+            mouthWidth = 45 + mouthOpen * 25;
+            mouthHeight = 8 + mouthOpen * 20;
+          }
+
+          ctx.fillStyle = '#E8C4B8';
+          ctx.beginPath();
+          ctx.ellipse(centerX, centerY + 20, mouthWidth, mouthHeight, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#D96A4A';
+          ctx.beginPath();
+          ctx.ellipse(centerX, centerY + 20, mouthWidth * 0.7, mouthHeight * 0.7, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          frames.push(canvas.toDataURL('image/jpeg', 0.6));
         }
-
-        let mouthWidth, mouthHeight, innerOffset;
-        if (phoneme === '啊') {
-          mouthWidth = 60;
-          mouthHeight = 15 + mouthOpen * 55;
-          innerOffset = 5;
-        } else if (phoneme === '哦') {
-          mouthWidth = 35 + mouthOpen * 25;
-          mouthHeight = 12 + mouthOpen * 40;
-          innerOffset = 4;
-        } else {
-          mouthWidth = 45 + mouthOpen * 25;
-          mouthHeight = 8 + mouthOpen * 20;
-          innerOffset = 3;
-        }
-
-        ctx.fillStyle = '#E8C4B8';
-        ctx.beginPath();
-        ctx.ellipse(centerX, centerY + 20, mouthWidth, mouthHeight, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#B35A45';
-        ctx.beginPath();
-        ctx.ellipse(centerX, centerY + 20 + innerOffset, mouthWidth * 0.8, mouthHeight * 0.8, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#8B4545';
-        ctx.beginPath();
-        ctx.ellipse(centerX, centerY + 20 + innerOffset * 2, mouthWidth * 0.6, mouthHeight * 0.6, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        frame++;
-        if (frame < totalFrames) {
-          requestAnimationFrame(animate);
-        } else {
-          mediaRecorder.stop();
-        }
+        return frames;
       };
 
-      animate();
+      const frames = generateFrames();
+      const frameData = JSON.stringify(frames);
+      const blob = new Blob([frameData], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      url.__frames__ = frames;
+      App.state.recordedVideo = url;
+      resolve(url);
     });
+  },
+
+  _playDemoVideo(videoEl, url) {
+    if (!videoEl || !url) return;
+
+    if (url.__frames__) {
+      const frames = url.__frames__;
+      let frameIndex = 0;
+      let interval = null;
+
+      const playFrame = () => {
+        videoEl.poster = frames[frameIndex];
+        videoEl.style.backgroundImage = `url(${frames[frameIndex]})`;
+        videoEl.style.backgroundSize = 'cover';
+        videoEl.style.backgroundPosition = 'center';
+        frameIndex = (frameIndex + 1) % frames.length;
+      };
+
+      playFrame();
+      interval = setInterval(playFrame, 50);
+
+      videoEl._frameInterval = interval;
+      return;
+    }
+
+    videoEl.src = url;
+    videoEl.load();
+    videoEl.play().catch(() => {});
+  },
+
+  _stopDemoVideo(videoEl) {
+    if (!videoEl) return;
+    if (videoEl._frameInterval) {
+      clearInterval(videoEl._frameInterval);
+      videoEl._frameInterval = null;
+    }
+    videoEl.src = '';
   },
 };

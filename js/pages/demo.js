@@ -97,7 +97,7 @@ App.register('demo', {
           <div id="demo-record-label" style="font-size:15px;font-weight:700;color:rgba(251,246,238,0.95);margin-top:12px">按住 说话</div>
           <div id="demo-record-sub" style="font-size:11px;color:rgba(251,246,238,0.5);margin-top:3px">松开结束，说给宝宝听</div>
 
-          <button class="btn-text" onclick="App.generateDefaultDemoVideo().then(() => App.navigate('check'))" style="margin-top:10px;color:rgba(251,246,238,0.5)">
+          <button class="btn-text" onclick="App.generateDefaultDemoVideo().then(() => App.navigate('follow'))" style="margin-top:10px;color:rgba(251,246,238,0.5)">
             跳过示范
           </button>
         </div>
@@ -148,14 +148,20 @@ App.register('demo', {
 
       if (CameraManager.stream) {
         recordedChunks = [];
-        mediaRecorder = new MediaRecorder(CameraManager.stream);
+        let mimeType = 'video/webm';
+        if (MediaRecorder.isTypeSupported('video/mp4')) {
+          mimeType = 'video/mp4';
+        } else if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
+          mimeType = 'video/webm;codecs=vp9';
+        }
+        mediaRecorder = new MediaRecorder(CameraManager.stream, { mimeType });
         mediaRecorder.ondataavailable = (event) => {
           if (event.data.size > 0) {
             recordedChunks.push(event.data);
           }
         };
         mediaRecorder.onstop = () => {
-          const blob = new Blob(recordedChunks, { type: 'video/webm' });
+          const blob = new Blob(recordedChunks, { type: mimeType });
           const url = URL.createObjectURL(blob);
           App.state.recordedVideo = url;
         };

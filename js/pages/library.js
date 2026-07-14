@@ -14,12 +14,6 @@ App.register('library', {
             <img src="assets/image_0_yi19x4.jpg" alt="聪聪" style="width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:var(--shadow)">
           </div>
 
-          <!-- 搜索 -->
-          <div class="search-wrap" style="margin-bottom:16px">
-            <i data-lucide="search" style="width:18px;height:18px;color:var(--muted);flex-shrink:0"></i>
-            <input type="text" class="search-input" placeholder="搜索发音、字词...">
-          </div>
-
           <!-- 筛选标签 -->
           <div class="filter-scroll" style="margin-bottom:24px">
             <div class="filter-pill active" data-filter="all">全部</div>
